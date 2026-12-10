@@ -1,0 +1,82 @@
+.creator-section {
+  padding: 100px 60px 80px;
+  background: #ffffff;
+  display: flex;
+  justify-content: center;
+}
+
+.creator-inner {
+  max-width: 720px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 28px;
+}
+
+.creator-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+  line-height: 1.18;
+  color: var(--black);
+  letter-spacing: -0.02em;
+}
+
+.creator-title em {
+  font-style: italic;
+  font-weight: 400;
+  color: #6b7280;
+}
+
+.creator-sub {
+  font-size: 13px;
+  color: #9ca3af;
+  font-style: italic;
+  margin-top: 8px;
+  font-family: var(--font-serif);
+}
+
+.creator-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.creator-tag {
+  background: #f3f4f6;
+  border-radius: 999px;
+  padding: 8px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+  font-family: var(--font-sans);
+  transition: background 0.2s;
+}
+
+.creator-tag:hover {
+  background: #e5e7eb;
+}
+
+.creator-langs {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+}
+
+.creator-lang {
+  border: 1px solid #e5e7eb;
+  border-radius: 999px;
+  padding: 4px 16px;
+  font-size: 12px;
+  color: #6b7280;
+  font-family: var(--font-sans);
+  font-weight: 400;
+}
+
+@media (max-width: 600px) {
+  .creator-section { padding: 60px 20px; }
+  .creator-title { font-size: 1.8rem; }
+}

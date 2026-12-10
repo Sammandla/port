@@ -1,0 +1,266 @@
+.contact-section {
+  padding: 80px 20px 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-card {
+  position: relative;
+  background: #ffffff;
+  border-radius: 40px;
+  min-height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: 0 4px 40px rgba(0, 0, 0, 0.05);
+  user-select: none;
+  margin-bottom: 80px;
+}
+
+/* ── Static Background Fan ── */
+.contact-fan-bg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 2; /* Behind the contact-body text (z-index: 10) */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fan-bg-card {
+  position: absolute;
+  width: 170px; 
+  height: 120px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+  transform-origin: center center;
+}
+
+.fan-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ── Title + email ── */
+.contact-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 24px;
+  position: relative;
+  z-index: 10;
+  pointer-events: none; /* Let clicks pass through to container, except for email */
+}
+
+.contact-title {
+  font-family: var(--font-serif);
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: var(--black);
+  margin: 0;
+  line-height: 1.1;
+  text-shadow: 0 4px 20px rgba(255,255,255,0.8); /* subtle glow to separate from image */
+}
+
+.email-pill {
+  pointer-events: auto; /* Re-enable clicks for the button */
+  background: #0f172a;
+  color: #ffffff;
+  padding: 12px 28px;
+  border-radius: 40px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  font-family: var(--font-sans);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.email-pill:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+  background: #1e293b;
+}
+
+/* ── Dynamic Hover Trail ── */
+.trail-card {
+  position: absolute;
+  width: 140px;
+  height: 100px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+  pointer-events: none;
+  z-index: 5; /* Above static fan (2), below contact-body (10) */
+  
+  /* Initial state: invisible and scaled down */
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.6) rotate(var(--rot));
+  transform-origin: center;
+  transition: opacity 0.3s ease-out, transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.trail-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.trail-card--in {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(var(--scl)) rotate(var(--rot));
+}
+
+.trail-card--out {
+  opacity: 0 !important;
+  transform: translate(-50%, -50%) scale(0.8) rotate(var(--rot)) !important;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+/* ── Particle Canvas ── */
+.particle-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1; /* Below text */
+}
+
+/* ── Footer Area ── */
+.site-footer {
+  display: flex;
+  flex-direction: column;
+  padding: 0 40px;
+  gap: 40px;
+}
+
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+}
+
+.footer-left {
+  /* left aligns Contact button */
+}
+
+.footer-contact-btn {
+  background: #0f172a;
+  color: #ffffff;
+  padding: 10px 24px;
+  border-radius: 40px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  font-family: var(--font-sans);
+  text-decoration: none;
+  transition: transform 0.2s, background 0.2s;
+  display: inline-block;
+}
+
+.footer-contact-btn:hover {
+  transform: translateY(-2px);
+  background: #1e293b;
+}
+
+.footer-right {
+  display: flex;
+  gap: 80px;
+}
+
+.footer-nav, .footer-socials {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.nav-link {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: #374151;
+  text-decoration: none;
+  transition: color 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-link:hover {
+  color: #000;
+}
+
+.nav-link .arrow {
+  font-size: 12px;
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: #6b7280;
+  padding-bottom: 20px;
+}
+
+@media (max-width: 768px) {
+  .site-footer {
+    padding: 0 20px;
+    gap: 60px;
+  }
+  .footer-top {
+    flex-direction: column;
+    gap: 40px;
+  }
+  .footer-right {
+    gap: 40px;
+  }
+}
+
+@media (max-width: 600px) {
+  .contact-card {
+    min-height: 380px;
+    border-radius: 28px;
+  }
+  .footer-bottom {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.copy-email-btn {
+  padding: 12px 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.16);
+  background: rgba(255, 255, 255, 0.85);
+  color: #0f172a;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.copy-email-btn:hover {
+  background: #ffffff;
+  border-color: #0f172a;
+}

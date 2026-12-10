@@ -1,0 +1,59 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Great+Vibes&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Brand colours */
+  --cream:   #ffffff; /* Updated to pure white for minimal look */
+  --black:   #111111;
+  --white:   #FFFFFF;
+  --dark:    #0F0F0F;
+
+  /* Work-row palette */
+  --row-1:   #F4694B; /* orange        */
+  --row-2:   #C8C5F0; /* lavender      */
+  --row-3:   #E8F55A; /* yellow-green  */
+  --row-4:   #A8E0C0; /* mint          */
+  --row-5:   #F0C080; /* peach         */
+
+  /* Experience-row palette */
+  --exp-1:   #7DD4A0; /* green         */
+  --exp-2:   #89C4E8; /* sky blue      */
+  --exp-3:   #F5B87A; /* sand          */
+
+  /* Typography */
+  --font-display: 'Bebas Neue', Impact, sans-serif;
+  --font-sans:    'Inter', system-ui, sans-serif;
+  --font-serif:   'Playfair Display', Georgia, serif;
+  --font-script:  'Great Vibes', cursive;
+}
+
+html, body {
+  scroll-behavior: smooth;
+  background: var(--cream);
+  overflow-x: hidden;
+  font-family: var(--font-sans);
+  color: var(--black);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a  { text-decoration: none; color: inherit; }
+button { cursor: pointer; border: none; font-family: var(--font-sans); background: none; }
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid #0f172a;
+  outline-offset: 3px;
+}
+img { display: block; max-width: 100%; }
+
+#root { background: transparent; min-height: 100vh; }
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #bbb; border-radius: 3px; }
